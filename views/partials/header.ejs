@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="header">
+        <p class="useremail"><%= user ? user.email : '' %></p>
+         <div class="nav">
+            <select class="nav-dropdown" onchange="location = this.value;">
+                <option value="/store?category=none" <%= (typeof currentCategory !== 'undefined' && currentCategory === 'none') ? 'selected' : '' %>>All Categories</option>
+                <option value="/store?category=electronics" <%= (typeof currentCategory !== 'undefined' && currentCategory === 'electronics') ? 'selected' : '' %>>Electronics</option>
+                <option value="/store?category=clothing" <%= (typeof currentCategory !== 'undefined' && currentCategory === 'clothing') ? 'selected' : '' %>>Clothing</option>
+                <option value="/store?category=books" <%= (typeof currentCategory !== 'undefined' && currentCategory === 'books') ? 'selected' : '' %>>Books</option>
+                <option value="/store?category=house-pets" <%= (typeof currentCategory !== 'undefined' && currentCategory === 'house-pets') ? 'selected' : '' %>>House Pets</option>
+                <option value="/store?category=other" <%= (typeof currentCategory !== 'undefined' && currentCategory === 'other') ? 'selected' : '' %>>Other</option>
+            </select>
+
+            <a class="navlink" href="/post">post</a>
+            <a class="navlink" href="/store">store</a>
+            <a class="navlink" href="/logout">logout</a>
+            <a class="navlink" href="/profile">profile</a>
+         </div>
+    </div>
+</body>
+</html>

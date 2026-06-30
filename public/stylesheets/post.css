@@ -1,0 +1,133 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #0f172a;
+    font-size: 2rem;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 500px;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; 
+    box-sizing: border-box;
+}
+
+
+.container input[type="text"],
+.container select,
+.container textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #334155;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+
+.category-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+
+.container input[type="text"]:focus,
+.container select:focus,
+.container textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.container textarea {
+    min-height: 160px; 
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.file-upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+
+.file-label,
+.category-wrapper label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.container input[type="file"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px dashed #cbd5e1;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    cursor: pointer;
+    font-size: 0.875rem;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.container input[type="file"]:hover {
+    border-color: #94a3b8;
+    background-color: #f1f5f9;
+}
+
+.container button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+.container button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+.container button[type="submit"]:active {
+    background-color: #1e40af;
+}
+
+
+
+
+
+@media (max-width: 600px) {
+    .container {
+        margin: 15px;
+        padding: 1.5rem 1rem; 
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+}

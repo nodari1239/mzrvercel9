@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> 
+    <link rel="stylesheet" href="/stylesheets/header.css">
+    <link rel="stylesheet" href="/stylesheets/post.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Post</h1>
+    
+    <form class="container" action="/post" method="POST" enctype="multipart/form-data" onsubmit="this.querySelector('button[type=submit]').disabled=true; return true;">
+        <input type="text" name="title" id="title" placeholder="Title" required>
+        <textarea name="content" id="content" placeholder="Write your message here..." required></textarea>
+        
+        <div class="category-wrapper">
+            <label for="category">Select Category:</label>
+            <select name="category" id="category" required>
+                <option value="" disabled selected>Choose a category...</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+                <option value="books">Books</option>
+                <option value="house-pets">House Pets</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <div class="file-upload-wrapper">
+            <label for="image" class="file-label">Upload Featured Image</label>
+            <input type="file" name="image" id="image" accept="image/*" required>
+        </div>
+        
+        <button type="submit">Publish Post</button>
+    </form>
+</body>
+</html>

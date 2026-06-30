@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/header.css">
+    <link rel="stylesheet" href="/stylesheets/store.css">
+</head>
+<body>
+
+    <%- include('partials/header') %>
+
+    <h1>
+        <% if (typeof currentCategory !== 'undefined' && currentCategory !== 'none') { %>
+            Published Posts: <%= currentCategory.replace('-', ' ') %>
+        <% } else { %>
+            Published Posts
+        <% } %>
+    </h1>
+
+    <div class="posts-feed-container">
+        <% if (posts && posts.length > 0) { %>
+            <% posts.forEach(function(post) { %>
+                <div class="post-card">
+                    
+                    <% if (post.imageData && post.imageMimeType) { %>
+                        <img class="post-image" 
+                             src="data:<%= post.imageMimeType %>;base64,<%= post.imageData.toString('base64') %>" 
+                             alt="<%= post.title %>">
+                    <% } %>
+
+                    <div class="post-content">
+                        <h2><%= post.title %></h2>
+                        <p><%= post.content %></p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <small>Published on: <%= new Date(post.createdAt).toLocaleDateString() %></small>
+                            <small>seller: <%= (post.user && post.user.email) ? post.user.email : 'Unknown seller' %></small>
+                        </div>
+                    </div>
+
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p>nothing was found</p>
+        <% } %>
+    </div>
+</body>
+</html>
